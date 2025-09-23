@@ -3,9 +3,8 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.ArrayList;
 
-/**
- * Class representing a Pet
- */
+//  Class representing a Pet
+ 
 class Pet {
     int id;
     String type;
@@ -24,9 +23,9 @@ class Pet {
     }
 }
 
-/**
- * Class representing a Purchase made by a customer
- */
+
+// Class representing a Purchase made by a customer
+
 class Purchase {
     Pet pet;
     int quantityBought;
@@ -39,9 +38,9 @@ class Purchase {
     }
 }
 
-/**
- * Class representing a Customer
- */
+
+// Class representing a Customer
+ 
 class Customer {
     int id;
     String name;
@@ -55,9 +54,9 @@ class Customer {
     }
 }
 
-/**
- * Main class for the Pet Shop Management System GUI
- */
+
+ // Main class for the Pet Shop Management System GUI
+ 
 public class PetShopManagement extends JFrame {
     ArrayList<Pet> pets = new ArrayList<>();
     ArrayList<Customer> customers = new ArrayList<>();
@@ -74,7 +73,7 @@ public class PetShopManagement extends JFrame {
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
 
-        // ===== TITLE LABEL ON TOP =====
+        //     TITLE LABEL ON TOP
         JLabel titleLabel = new JLabel("PET SHOP", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 26));
         titleLabel.setBorder(BorderFactory.createEmptyBorder(10, 0, 10, 0));
@@ -84,10 +83,13 @@ public class PetShopManagement extends JFrame {
         pets.add(new Pet(petIdCounter++, "Dog", 5000, 3));
         pets.add(new Pet(petIdCounter++, "Cat", 3000, 2));
         pets.add(new Pet(petIdCounter++, "Fish", 50, 10));
+        pets.add(new Pet(petIdCounter++, "Parrot", 500, 8));
+        pets.add(new Pet(petIdCounter++, "Love Birds", 300, 10));
+        pets.add(new Pet(petIdCounter++, "Pigeon", 800, 6));
 
         JTabbedPane tabs = new JTabbedPane();
 
-        // ===== PETS TAB =====
+        //    PETS TAB 
         JPanel petPanel = new JPanel(new BorderLayout());
         String[] petColumns = {"ID", "Type", "Price", "Quantity", "Status"};
         petTableModel = new DefaultTableModel(petColumns, 0);
@@ -105,7 +107,7 @@ public class PetShopManagement extends JFrame {
         addPetBtn.addActionListener(e -> addPet());
         buyPetBtn.addActionListener(e -> buyPet(petTable));
 
-        // ===== HISTORY TAB =====
+        //  HISTORY TAB
         JPanel historyPanel = new JPanel(new BorderLayout());
         String[] historyColumns = {"Customer ID", "Name", "Phone", "Subtotal (₹)", "Tax (5%)", "Total (₹)"};
         historyTableModel = new DefaultTableModel(historyColumns, 0);
